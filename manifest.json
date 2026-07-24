@@ -1,0 +1,82 @@
+{
+    "name": "Name That Tune - Music Quiz Game",
+    "short_name": "Name That Tune",
+    "description": "The ultimate music quiz game! Listen, guess, and win. Based on the legendary TV show.",
+    "start_url": "./index.html",
+    "display": "standalone",
+    "orientation": "portrait",
+    "background_color": "#0a0118",
+    "theme_color": "#1a0a2e",
+    "categories": ["games", "entertainment", "music"],
+    "lang": "en",
+    "dir": "ltr",
+    "icons": [
+        {
+            "src": "assets/icon-72.png",
+            "sizes": "72x72",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "assets/icon-96.png",
+            "sizes": "96x96",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "assets/icon-128.png",
+            "sizes": "128x128",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "assets/icon-144.png",
+            "sizes": "144x144",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "assets/icon-152.png",
+            "sizes": "152x152",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "assets/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any maskable"
+        },
+        {
+            "src": "assets/icon-384.png",
+            "sizes": "384x384",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "assets/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any maskable"
+        }
+    ],
+    "shortcuts": [
+        {
+            "name": "Quick Play",
+            "short_name": "Quick",
+            "description": "Jump into a quick game",
+            "url": "/index.html?mode=solo",
+            "icons": [{ "src": "assets/icon-96.png", "sizes": "96x96" }]
+        },
+        {
+            "name": "Daily Challenge",
+            "short_name": "Daily",
+            "description": "Today's special challenge",
+            "url": "/index.html?mode=daily",
+            "icons": [{ "src": "assets/icon-96.png", "sizes": "96x96" }]
+        }
+    ],
+    "screenshots": [],
+    "related_applications": [],
+    "prefer_related_applications": false
+}

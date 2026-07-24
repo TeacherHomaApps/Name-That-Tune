@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="Name That Tune - The Ultimate Music Quiz Game! Listen, guess, and win. Based on the legendary TV show.">
+    <meta name="theme-color" content="#1a0a2e">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Name That Tune">
+    <meta property="og:title" content="Name That Tune - Music Quiz Game">
+    <meta property="og:description" content="Can you name that tune? The legendary music quiz game, now in your pocket!">
+    <meta property="og:type" content="website">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="assets/icon-192.png">
+    <link rel="icon" type="image/png" href="assets/icon-192.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+    <title>Name That Tune - Music Quiz Game</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- ==================== LOADING SCREEN ==================== -->
+    <div id="loading-screen" class="screen active">
+        <div class="loading-content">
+            <div class="logo-container">
+                <div class="logo-glow"></div>
+                <h1 class="logo-title">NAME THAT</h1>
+                <h1 class="logo-title logo-accent">TUNE</h1>
+            </div>
+            <div class="loading-bar-container">
+                <div class="loading-bar"><div class="loading-bar-fill"></div></div>
+                <p class="loading-text">Loading the music...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MAIN MENU ==================== -->
+    <div id="menu-screen" class="screen">
+        <div class="menu-bg-particles" id="particles"></div>
+        <div class="menu-content">
+            <div class="menu-header">
+                <div class="menu-logo">
+                    <h1 class="menu-title">NAME THAT</h1>
+                    <h1 class="menu-title menu-accent">TUNE</h1>
+                    <p class="menu-subtitle">The Ultimate Music Quiz</p>
+                </div>
+            </div>
+            <div class="menu-buttons">
+                <button class="menu-btn primary" onclick="app.showModeSelect()">
+                    <span class="btn-icon">🎵</span><span class="btn-text">PLAY</span>
+                </button>
+                <button class="menu-btn secondary" onclick="app.showLeaderboard()">
+                    <span class="btn-icon">🏆</span><span class="btn-text">LEADERBOARD</span>
+                </button>
+                <button class="menu-btn secondary" onclick="app.showShop()">
+                    <span class="btn-icon">🛒</span><span class="btn-text">SHOP</span>
+                </button>
+                <button class="menu-btn secondary" onclick="app.showSettings()">
+                    <span class="btn-icon">⚙️</span><span class="btn-text">SETTINGS</span>
+                </button>
+                <button class="menu-btn secondary" onclick="app.showHowToPlay()">
+                    <span class="btn-icon">❓</span><span class="btn-text">HOW TO PLAY</span>
+                </button>
+            </div>
+            <div class="menu-footer">
+                <div class="coin-display" id="menu-coins">
+                    <span class="coin-icon">🪙</span>
+                    <span class="coin-count" id="coin-count">500</span>
+                </div>
+                <p class="version-text">v1.0 • Free to Play</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODE SELECT ==================== -->
+    <div id="mode-screen" class="screen">
+        <div class="screen-header">
+            <button class="back-btn" onclick="app.showMenu()">← Back</button>
+            <h2 class="screen-title">SELECT MODE</h2>
+        </div>
+        <div class="mode-grid">
+            <div class="mode-card" onclick="app.selectMode('solo')">
+                <div class="mode-icon">🎤</div>
+                <h3 class="mode-name">SOLO BLITZ</h3>
+                <p class="mode-desc">Build the highest streak. 10 songs, fastest answers win!</p>
+                <div class="mode-badge">SOLO</div>
+            </div>
+            <div class="mode-card" onclick="app.selectMode('classic')">
+                <div class="mode-icon">🎬</div>
+                <h3 class="mode-name">CLASSIC</h3>
+                <p class="mode-desc">Three rounds: Melody Roulette, Bid-a-Note &amp; Golden Medley!</p>
+                <div class="mode-badge">SOLO</div>
+            </div>
+            <div class="mode-card" onclick="app.selectMode('party')">
+                <div class="mode-icon">👥</div>
+                <h3 class="mode-name">PARTY MODE</h3>
+                <p class="mode-desc">Pass &amp; play! Teams take turns on the same device.</p>
+                <div class="mode-badge">2-8 PLAYERS</div>
+            </div>
+            <div class="mode-card" onclick="app.selectMode('daily')">
+                <div class="mode-icon">📅</div>
+                <h3 class="mode-name">DAILY CHALLENGE</h3>
+                <p class="mode-desc">Golden Medley! 7 songs back-to-back for massive rewards.</p>
+                <div class="mode-badge">DAILY</div>
+            </div>
+            <div class="mode-card" onclick="app.selectMode('zen')">
+                <div class="mode-icon">🧘</div>
+                <h3 class="mode-name">ZEN MODE</h3>
+                <p class="mode-desc">No timer, no pressure. Just enjoy the music and learn.</p>
+                <div class="mode-badge">RELAXED</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== GAME SETUP ==================== -->
+    <div id="setup-screen" class="screen">
+        <div class="screen-header">
+            <button class="back-btn" onclick="app.showModeSelect()">← Back</button>
+            <h2 class="screen-title">GAME SETUP</h2>
+        </div>
+        <div class="setup-content">
+            <div class="setup-section">
+                <h3 class="setup-label">CATEGORY</h3>
+                <div class="category-scroll" id="category-grid"></div>
+            </div>
+            <div class="setup-section">
+                <h3 class="setup-label">DIFFICULTY</h3>
+                <div class="difficulty-options">
+                    <button class="diff-btn active" data-diff="easy" onclick="app.setDifficulty('easy')">EASY</button>
+                    <button class="diff-btn" data-diff="medium" onclick="app.setDifficulty('medium')">MEDIUM</button>
+                    <button class="diff-btn" data-diff="hard" onclick="app.setDifficulty('hard')">HARD</button>
+                </div>
+            </div>
+            <div class="setup-section" id="team-setup" style="display:none;">
+                <h3 class="setup-label">TEAMS</h3>
+                <div class="team-inputs" id="team-inputs"></div>
+                <button class="add-team-btn" onclick="app.addTeam()">+ Add Team</button>
+            </div>
+            <div class="setup-section" id="powerup-section">
+                <h3 class="setup-label">POWER-UPS</h3>
+                <div class="powerup-shop">
+                    <div class="powerup-item" data-power="fifty">
+                        <span class="powerup-icon">✂️</span>
+                        <span class="powerup-name">50/50</span>
+                        <span class="powerup-count" id="pu-fifty">3</span>
+                        <button class="powerup-buy" onclick="app.buyPowerUp('fifty')">🪙 50</button>
+                    </div>
+                    <div class="powerup-item" data-power="time">
+                        <span class="powerup-icon">⏰</span>
+                        <span class="powerup-name">+5 SEC</span>
+                        <span class="powerup-count" id="pu-time">3</span>
+                        <button class="powerup-buy" onclick="app.buyPowerUp('time')">🪙 75</button>
+                    </div>
+                    <div class="powerup-item" data-power="skip">
+                        <span class="powerup-icon">⏭️</span>
+                        <span class="powerup-name">SKIP</span>
+                        <span class="powerup-count" id="pu-skip">2</span>
+                        <button class="powerup-buy" onclick="app.buyPowerUp('skip')">🪙 100</button>
+                    </div>
+                    <div class="powerup-item" data-power="revive">
+                        <span class="powerup-icon">💖</span>
+                        <span class="powerup-name">REVIVE</span>
+                        <span class="powerup-count" id="pu-revive">1</span>
+                        <button class="powerup-buy" onclick="app.buyPowerUp('revive')">🪙 150</button>
+                    </div>
+                </div>
+            </div>
+            <button class="menu-btn primary start-btn" onclick="app.startGame()">
+                <span class="btn-icon">🎮</span><span class="btn-text">START GAME</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== GAMEPLAY SCREEN ==================== -->
+    <div id="game-screen" class="screen">
+        <!-- HUD -->
+        <div class="game-hud">
+            <div class="hud-left">
+                <div class="hud-item">
+                    <span class="hud-label">SCORE</span>
+                    <span class="hud-value" id="hud-score">0</span>
+                </div>
+            </div>
+            <div class="hud-center">
+                <span class="hud-round" id="hud-round">ROUND 1</span>
+                <span class="hud-song-num" id="hud-song-num">Song 1/10</span>
+            </div>
+            <div class="hud-right">
+                <div class="hud-item">
+                    <span class="hud-label">STREAK</span>
+                    <span class="hud-value" id="hud-streak">0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Streak Multiplier -->
+        <div class="streak-multiplier" id="streak-multiplier" style="display:none;">
+            <span class="multiplier-text" id="multiplier-text">2x</span>
+        </div>
+
+        <!-- Music Player / Visualizer -->
+        <div class="music-stage">
+            <div class="stage-glow"></div>
+            <div class="vinyl-player" id="vinyl-player">
+                <div class="vinyl-disc" id="vinyl-disc">
+                    <div class="vinyl-label"></div>
+                    <div class="vinyl-hole"></div>
+                    <div class="vinyl-groove v1"></div>
+                    <div class="vinyl-groove v2"></div>
+                    <div class="vinyl-groove v3"></div>
+                </div>
+                <div class="vinyl-arm" id="vinyl-arm"></div>
+            </div>
+            <canvas id="visualizer-canvas" width="300" height="80"></canvas>
+            <div class="listen-prompt" id="listen-prompt">
+                <span class="listen-icon">🎧</span>
+                <span class="listen-text">Listen carefully...</span>
+            </div>
+        </div>
+
+        <!-- Timer -->
+        <div class="timer-bar-container" id="timer-container">
+            <div class="timer-bar">
+                <div class="timer-bar-fill" id="timer-bar-fill"></div>
+            </div>
+            <span class="timer-text" id="timer-text">10</span>
+        </div>
+
+        <!-- Bid-a-Note UI (hidden by default) -->
+        <div class="bid-panel" id="bid-panel" style="display:none;">
+            <p class="bid-clue" id="bid-clue"></p>
+            <div class="bid-controls">
+                <button class="bid-btn" onclick="game.adjustBid(-1)">−</button>
+                <div class="bid-value-wrap">
+                    <span class="bid-value" id="bid-value">7</span>
+                    <span class="bid-label">NOTES</span>
+                </div>
+                <button class="bid-btn" onclick="game.adjustBid(1)">+</button>
+            </div>
+            <button class="bid-challenge" onclick="game.challengeBid()">
+                🎵 NAME THAT TUNE!
+            </button>
+        </div>
+
+        <!-- Answer Options -->
+        <div class="answers-area" id="answers-area">
+            <div class="answer-grid" id="answer-grid"></div>
+        </div>
+
+        <!-- Power-up Bar -->
+        <div class="powerup-bar" id="powerup-bar">
+            <button class="pu-btn" id="btn-fifty" onclick="game.usePowerUp('fifty')" title="50/50">
+                <span class="pu-icon">✂️</span><span class="pu-count" id="pu-hud-fifty">3</span>
+            </button>
+            <button class="pu-btn" id="btn-time" onclick="game.usePowerUp('time')" title="+5 seconds">
+                <span class="pu-icon">⏰</span><span class="pu-count" id="pu-hud-time">3</span>
+            </button>
+            <button class="pu-btn" id="btn-skip" onclick="game.usePowerUp('skip')" title="Skip song">
+                <span class="pu-icon">⏭️</span><span class="pu-count" id="pu-hud-skip">2</span>
+            </button>
+            <button class="pu-btn" id="btn-revive" onclick="game.usePowerUp('revive')" title="Revive streak">
+                <span class="pu-icon">💖</span><span class="pu-count" id="pu-hud-revive">1</span>
+            </button>
+        </div>
+
+        <!-- Result Overlay -->
+        <div class="result-overlay" id="result-overlay">
+            <div class="result-content">
+                <div class="result-icon" id="result-icon">✓</div>
+                <div class="result-song" id="result-song-title"></div>
+                <div class="result-artist" id="result-song-artist"></div>
+                <div class="result-points" id="result-points"></div>
+                <div class="result-detail" id="result-detail"></div>
+            </div>
+        </div>
+
+        <!-- Interstitial Ad Placeholder -->
+        <div class="ad-overlay" id="ad-overlay" style="display:none;">
+            <div class="ad-content">
+                <div class="ad-placeholder">
+                    <p>📺 Ad Space</p>
+                    <p class="ad-sub">Video ad plays here between rounds</p>
+                </div>
+                <button class="ad-close" id="ad-close" onclick="app.closeAd()">Skip in <span id="ad-timer">5</span>s</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== ROUND TRANSITION ==================== -->
+    <div id="transition-screen" class="screen">
+        <div class="transition-content">
+            <h2 class="transition-round" id="transition-round">ROUND 2</h2>
+            <h1 class="transition-name" id="transition-name">BID-A-NOTE</h1>
+            <p class="transition-desc" id="transition-desc">Bid on how many notes you need to name the tune!</p>
+            <div class="transition-loader"><div class="transition-loader-fill"></div></div>
+        </div>
+    </div>
+
+    <!-- ==================== RESULTS SCREEN ==================== -->
+    <div id="results-screen" class="screen">
+        <div class="results-content">
+            <div class="results-trophy"><div class="trophy-glow"></div><div class="trophy-icon">🏆</div></div>
+            <h2 class="results-title" id="results-title">GAME OVER!</h2>
+            <div class="results-score-box">
+                <div class="results-score-label">FINAL SCORE</div>
+                <div class="results-score" id="results-score">0</div>
+                <div class="results-coins-earned">
+                    <span class="coin-icon">🪙</span>
+                    <span id="results-coins">+0</span>
+                </div>
+            </div>
+            <div class="results-stats" id="results-stats"></div>
+            <div class="results-breakdown" id="results-breakdown"></div>
+            <div class="results-actions">
+                <button class="menu-btn primary" onclick="app.playAgain()">
+                    <span class="btn-icon">🔄</span><span class="btn-text">PLAY AGAIN</span>
+                </button>
+                <button class="menu-btn secondary" onclick="app.shareResults()">
+                    <span class="btn-icon">📤</span><span class="btn-text">SHARE</span>
+                </button>
+                <button class="menu-btn secondary" onclick="app.showMenu()">
+                    <span class="btn-icon">🏠</span><span class="btn-text">MENU</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== LEADERBOARD ==================== -->
+    <div id="leaderboard-screen" class="screen">
+        <div class="screen-header">
+            <button class="back-btn" onclick="app.showMenu()">← Back</button>
+            <h2 class="screen-title">LEADERBOARD</h2>
+        </div>
+        <div class="lb-tabs">
+            <button class="lb-tab active" data-tab="daily" onclick="app.switchLBTab('daily')">TODAY</button>
+            <button class="lb-tab" data-tab="weekly" onclick="app.switchLBTab('weekly')">WEEKLY</button>
+            <button class="lb-tab" data-tab="alltime" onclick="app.switchLBTab('alltime')">ALL TIME</button>
+        </div>
+        <div class="lb-list" id="lb-list"></div>
+    </div>
+
+    <!-- ==================== SHOP ==================== -->
+    <div id="shop-screen" class="screen">
+        <div class="screen-header">
+            <button class="back-btn" onclick="app.showMenu()">← Back</button>
+            <h2 class="screen-title">SHOP</h2>
+            <div class="shop-coins"><span class="coin-icon">🪙</span><span id="shop-coins">500</span></div>
+        </div>
+        <div class="shop-tabs">
+            <button class="shop-tab active" onclick="app.switchShopTab('packs')">SONG PACKS</button>
+            <button class="shop-tab" onclick="app.switchShopTab('powerups')">POWER-UPS</button>
+            <button class="shop-tab" onclick="app.switchShopTab('vip')">VIP PASS</button>
+        </div>
+        <div class="shop-content" id="shop-content"></div>
+    </div>
+
+    <!-- ==================== SETTINGS ==================== -->
+    <div id="settings-screen" class="screen">
+        <div class="screen-header">
+            <button class="back-btn" onclick="app.showMenu()">← Back</button>
+            <h2 class="screen-title">SETTINGS</h2>
+        </div>
+        <div class="settings-list">
+            <div class="setting-row">
+                <span class="setting-icon">🔊</span>
+                <span class="setting-label">Sound Effects</span>
+                <label class="toggle"><input type="checkbox" id="set-sfx" checked onchange="app.saveSetting('sfx',this.checked)"><span class="toggle-slider"></span></label>
+            </div>
+            <div class="setting-row">
+                <span class="setting-icon">🎵</span>
+                <span class="setting-label">Music</span>
+                <label class="toggle"><input type="checkbox" id="set-music" checked onchange="app.saveSetting('music',this.checked)"><span class="toggle-slider"></span></label>
+            </div>
+            <div class="setting-row">
+                <span class="setting-icon">📳</span>
+                <span class="setting-label">Vibration</span>
+                <label class="toggle"><input type="checkbox" id="set-vibrate" checked onchange="app.saveSetting('vibrate',this.checked)"><span class="toggle-slider"></span></label>
+            </div>
+            <div class="setting-row">
+                <span class="setting-icon">🎵</span>
+                <span class="setting-label">Music Source</span>
+                <select class="setting-select" id="set-source" onchange="app.saveSetting('source',this.value)">
+                    <option value="deezer">Deezer Previews</option>
+                    <option value="builtin">Built-in Melodies</option>
+                </select>
+            </div>
+        </div>
+        <div class="settings-footer">
+            <p class="settings-legal">Music 30-second previews provided by Deezer's public API. 
+            All trademarks belong to their respective owners. This game is for entertainment purposes.
+            Ad revenue supports royalty payments where applicable.</p>
+            <button class="menu-btn danger" onclick="app.resetAll()">🗑️ Reset All Progress</button>
+        </div>
+    </div>
+
+    <!-- ==================== HOW TO PLAY ==================== -->
+    <div id="howto-screen" class="screen">
+        <div class="screen-header">
+            <button class="back-btn" onclick="app.showMenu()">← Back</button>
+            <h2 class="screen-title">HOW TO PLAY</h2>
+        </div>
+        <div class="howto-content">
+            <div class="howto-step"><div class="howto-num">1</div><div class="howto-info"><h3>🎧 LISTEN</h3><p>Hear up to 20 seconds of a song snippet. Focus on the melody, lyrics, and style!</p></div></div>
+            <div class="howto-step"><div class="howto-num">2</div><div class="howto-info"><h3>🤔 BID (Classic Mode)</h3><p>In Bid-a-Note rounds, compete to name the tune using the fewest notes. Bid wisely!</p></div></div>
+            <div class="howto-step"><div class="howto-num">3</div><div class="howto-info"><h3>⚡ GUESS</h3><p>You have 10 seconds to choose from 4 answers. Faster answers = bonus points!</p></div></div>
+            <div class="howto-step"><div class="howto-num">4</div><div class="howto-info"><h3>🔥 WIN</h3><p>Build streaks for score multipliers (2×, 3×, 5×). Aim for the Golden Medley!</p></div></div>
+            <div class="howto-tips">
+                <h3>💡 PRO TIPS</h3>
+                <ul>
+                    <li>Build streaks for score multipliers (2×, 3×, 5×)</li>
+                    <li>In Bid-a-Note, lower bids earn more points</li>
+                    <li>Listen for intro riffs and distinctive sounds</li>
+                    <li>Use 50/50 power-up to eliminate two wrong answers</li>
+                    <li>Watch ads to earn +5 extra seconds when stuck</li>
+                    <li>Complete daily challenges for bonus coins</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== REWARDED AD PROMPT ==================== -->
+    <div class="rewarded-ad-prompt" id="rewarded-ad-prompt" style="display:none;">
+        <div class="rap-content">
+            <h3>⏰ Time's Up!</h3>
+            <p>Watch a short ad to get 5 extra seconds?</p>
+            <div class="rap-actions">
+                <button class="rap-btn yes" onclick="app.watchRewardedAd()">📺 Watch Ad</button>
+                <button class="rap-btn no" onclick="app.skipRewardedAd()">Skip</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/audio.js"></script>
+    <script src="js/music.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js').catch(e => console.log('SW:', e));
+        }
+    </script>
+</body>
+</html>
